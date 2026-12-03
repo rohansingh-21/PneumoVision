@@ -6,6 +6,15 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def overlay_gradcam(img_array, heatmap):
+    """Overlays the Grad-CAM heatmap on the original image.
+
+    Args:
+        img_array: Normalized image array (0-1 range).
+        heatmap: Grad-CAM heatmap array.
+
+    Returns:
+        RGB image with heatmap overlay.
+    """
     img = np.uint8(255 * img_array)
     heatmap = cv2.resize(heatmap, (img.shape[1], img.shape[0]))
     heatmap = cv2.applyColorMap(np.uint8(255 * heatmap), cv2.COLORMAP_JET)
