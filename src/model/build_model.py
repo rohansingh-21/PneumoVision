@@ -1,3 +1,6 @@
+# Architecture notes:
+# EfficientNetB0 base (ImageNet) → GAP → BN → Dense(256) → Dense(128) → Sigmoid
+# Last 50 layers unfrozen during fine-tuning phase
 # pyrefly: ignore [missing-import]
 import tensorflow as tf
 # pyrefly: ignore [missing-import]
