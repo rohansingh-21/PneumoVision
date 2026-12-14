@@ -36,7 +36,8 @@ def evaluate(model, test_generator):
     print(f'Test AUC: {test_auc:.4f}')
 
     y_pred_prob = model.predict(test_generator)
-    y_pred = (y_pred_prob > 0.5).astype(int).flatten()
+    THRESHOLD = 0.4  # tuned for pneumonia recall
+    y_pred = (y_pred_prob > THRESHOLD).astype(int).flatten()
     y_true = test_generator.classes
 
     print('\nClassification Report:')
